@@ -1,0 +1,19 @@
+
+### Create Task 
+POST  http://localhost:3000/tasks
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "title": "تحسين أداء الخادم",
+  "description": "مراجعة الاستعلامات وتحسين سرعة الاستجابة وتقليل استهلاك موارد الخادم"
+}
+
+
+### Get All Tasks
+GET http://localhost:3000/tasks
+Authorization: Bearer TOKEN
+
+### Get Tasks For Project Manger
+GET http://localhost:3000/tasks/my-tasks
+Authorization: Bearer TOKEN

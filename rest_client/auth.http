@@ -1,0 +1,40 @@
+### Create User
+POST http://localhost:3000/auth/create-user
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "",
+  "role": ""
+}
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "",
+  "password": ""
+}
+
+### Change Password
+POST http://localhost:3000/auth/change-password
+Authorization: Bearer TOKEN
+Content-Type: application/json
+
+{
+  "newPassword": ""
+}
+
+### Get My Profile
+GET  http://localhost:3000/auth/my-profile
+Authorization: Bearer TOKEN
+
+### Active User
+PATCH  http://localhost:3000/auth/active-user/6
+Authorization: Bearer TOKEN
+
+### Deactive User
+PATCH  http://localhost:3000/auth/deactive-user/3
+Authorization: Bearer TOKEN

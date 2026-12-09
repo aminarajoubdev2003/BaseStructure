@@ -1,0 +1,51 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  PROJECT_MANAGER
+  MEMBER
+}
+
+enum TaskStatus {
+  NEW
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  uuid         String     @unique @default(uuid())
+  name         String
+  email        String     @unique
+  password     String
+  isActive    Boolean    @default(true)
+  role         UserRole   @default(MEMBER)
+  mustChangePassword Boolean @default(true)
+  
+  createdTasks Task[] @relation("TaskCreator")
+}
+
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  uuid         String     @unique @default(uuid())
+  title       String
+  description String   @db.Text
+  status      TaskStatus @default(NEW)
+  createdBy   Int
+  creator     User      @relation("TaskCreator", fields: [createdBy], references: [id])
+  @@unique([createdBy, title])
+}
